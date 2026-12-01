@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ roles[login_role] }} Login | Project Atlas</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    
+    <header>
+        <h1>Student Project Repository</h1>
+        <p>Sign in as a {{ roles[login_role].lower() }}</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+    </nav>
+
+    <main>
+
+        <div class="form-container">
+
+            <h2>{{ roles[login_role] }} Login</h2>
+
+            <div class="login-roles" aria-label="Choose account type">
+                {% for role, label in roles.items() %}
+                <a class="role-link{% if role == login_role %} active{% endif %}" href="{{ url_for('role_login', role=role) }}">{{ label }}</a>
+                {% endfor %}
+            </div>
+
+            {% if error %}<p class="empty-state">{{ error }}</p>{% endif %}
+            <form method="post" action="{{ url_for('role_login', role=login_role, next=request.args.get('next')) }}">
+
+                <label>Email</label>
+                <input name="email" type="email"
+                       placeholder="Enter your email"
+                       required>
+
+                <label>Password</label>
+                <input name="password" type="password"
+                       placeholder="Enter your password"
+                       required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p>
+                Don't have an account?
+                <a href="/register">Register here</a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Student Project Repository & Analytics Dashboard</p>
+    </footer>
+
+</body>
+
+</html>

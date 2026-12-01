@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Atlas | Student Project Repository</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="site-header home-header">
+        <div><span class="eyebrow">PROJECT ATLAS / ACADEMIC SIGNALS</span>
+        <h1>Student Project Repository</h1>
+        <p>One place to discover the ideas shaping your campus.</p></div>
+        <a class="header-action" href="{{ url_for('dashboard') }}">Open analytics &rarr;</a>
+    </header>
+
+<nav>
+    <a class="active" href="{{ url_for('home') }}">Overview</a>
+    <a href="{{ url_for('dashboard') }}">Analytics</a>
+    <a href="{{ url_for('projects') }}">Explore projects</a>
+    <a href="{{ url_for('upload') }}">Add project</a>
+</nav>
+
+    <main>
+
+        <section class="hero">
+            <span class="eyebrow">THE REPOSITORY, WITH A POINT OF VIEW</span>
+            <h2>Turn student work into a map of what comes next.</h2>
+
+            <p>
+                Upload, explore and analyze student projects
+                across different departments, technologies and domains.
+            </p>
+
+            <a class="button" href="{{ url_for('projects') }}">Explore {{ project_count }} projects</a>
+        </section>
+
+        <section class="features">
+            <div class="card hover-effect">
+                <h3>📂 Project Repository</h3>
+                <p>
+                    Store and manage student academic projects.
+                </p>
+            </div>
+
+            <div class="card hover-effect">
+                <h3>🔍 Search Projects</h3>
+                <p>
+                    Search projects by domain, technology,
+                    department and year.
+                </p>
+            </div>
+
+            <div class="card hover-effect">
+                <h3>📊 Data Analytics</h3>
+                <p>
+                    Analyze project trends using charts
+                    and statistical techniques.
+                </p>
+            </div>
+
+            <div class="card hover-effect">
+                <h3>🔥 Trending Areas</h3>
+                <p>
+                    Identify popular and emerging project areas.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Student Project Repository & Analytics Dashboard</p>
+    </footer>
+
+</body>
+
+</html>
